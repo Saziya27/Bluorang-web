@@ -1,0 +1,511 @@
+{%- style -%}
+  .stores-india-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.bg_color }};
+  }
+
+  .stores-india__card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 0 auto;
+    background: #fff;
+  }
+
+  .stores-india__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: {{ section.settings.desktop_bg_height }}px;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .stores-india__bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .stores-india__svg-wrapper {
+    width: 100%;
+    height: 100%;
+    background: #e3f2fd;
+  }
+
+  .stores-india__container {
+    position: relative;
+    z-index: 2;
+    padding: 60px 40px;
+  }
+
+  .stores-india__badge {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 20px;
+    text-transform: capitalize;
+  }
+
+  .stores-india__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12rem;
+  }
+
+  .stores-india__title {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0;
+    color: #000;
+  }
+
+  .stores-india__view-all {
+    font-size: 13px;
+    font-weight: 600;
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .store-card {
+    background: {{ section.settings.card_bg }};
+    border-radius: 32px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+    height: 100%;
+  }
+
+  .store-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .store-card__image-wrapper {
+    height: {{ section.settings.image_height }}px;
+    overflow: hidden;
+    border-radius: 24px;
+    position: relative;
+    margin-bottom: 15px;
+  }
+
+  .store-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .store-card__info {
+    padding: 20px 24px;
+  }
+
+  .store-card__grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .store-card__left {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .store-card__right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: right;
+  }
+
+  .store-card__city {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 15px;
+    color: #000;
+    text-transform: capitalize;
+  }
+
+  .store-card__address {
+    font-size: 10px;
+    line-height: 1.4;
+    color: #666;
+    margin-bottom: 15px;
+    max-width: 250px;
+    margin-left: auto;
+  }
+
+  .store-card__link {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .store-card__link svg {
+    width: 12px;
+    height: 12px;
+    margin-left: 4px;
+  }
+
+  .store-card__contact {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    font-size: 10px;
+    color: #999;
+  }
+
+  .store-card__phone,
+  .store-card__email {
+    color: #999;
+    text-decoration: none;
+  }
+
+  .stores-india__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  @media (max-width: 990px) {
+    .stores-india__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .stores-india__container {
+      padding: 40px 20px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .stores-india__bg {
+      height: {{ section.settings.mobile_bg_height }}px;
+    }
+    .stores-india__header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .stores-india__title {
+      font-size: 24px;
+    }
+    .stores-india__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+{%- endstyle -%}
+
+<section class="stores-india-{{ section.id }}">
+  <div class="stores-india__card">
+    <div class="stores-india__bg">
+      {% if section.settings.bg_image != blank %}
+        <img src="{{ section.settings.bg_image | image_url: width: 2000 }}" alt="Background" loading="lazy">
+      {% else %}
+        <div class="stores-india__svg-wrapper">
+          <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="globeGrad" cx="50%" cy="40%" r="50%">
+                <stop offset="0%" style="stop-color:#83C5FF;stop-opacity:1" />
+                <stop offset="70%" style="stop-color:#2196F3;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#0D47A1;stop-opacity:1" />
+              </radialGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="15" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+            </defs>
+            <rect width="1000" height="600" fill="#e3f2fd" />
+            <circle cx="500" cy="550" r="450" fill="url(#globeGrad)" filter="url(#glow)" />
+            <g fill="rgba(255,255,255,0.4)">
+              {% for i in (1..40) %}
+                {% for j in (1..20) %}
+                  <circle cx="{{ i | times: 25 | plus: 0 }}" cy="{{ j | times: 25 | plus: 150 }}" r="2" />
+                {% endfor %}
+              {% endfor %}
+            </g>
+          </svg>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="stores-india__container page-width">
+      <div class="stores-india__badge">
+        {{ section.settings.badge_text | default: 'Stores across India' }}
+      </div>
+
+      <div class="stores-india__header">
+        {% if section.settings.view_all_link != blank %}
+          <a href="{{ section.settings.view_all_link }}" class="stores-india__view-all">
+            {{ section.settings.view_all_text | default: 'View All' }}
+          </a>
+        {% endif %}
+      </div>
+
+      <div class="stores-india__slider-container">
+        {%- assign use_slider = section.settings.enable_slider -%}
+        
+        <div class="{% if use_slider %}swiper stores-india__swiper{% else %}stores-india__grid{% endif %}" id="stores-slider-{{ section.id }}">
+          <div class="{% if use_slider %}swiper-wrapper{% else %}stores-india__grid-inner{% endif %}">
+            {% for block in section.blocks %}
+              <div class="{% if use_slider %}swiper-slide{% endif %}" {{ block.shopify_attributes }}>
+                <div class="store-card">
+                  <div class="store-card__image-wrapper">
+                    {% if block.settings.image != blank %}
+                      <img src="{{ block.settings.image | image_url: width: 800 }}" 
+                           alt="{{ block.settings.city }}" 
+                           class="store-card__image" 
+                           loading="lazy">
+                    {% else %}
+                      {{ 'image' | placeholder_svg_tag: 'placeholder-svg store-card__image' }}
+                    {% endif %}
+                  </div>
+                  <div class="store-card__info">
+                    <div class="store-card__grid">
+                      <div class="store-card__left">
+                        <h3 class="store-card__city">{{ block.settings.city }}</h3>
+                        {% if block.settings.direction_link != blank %}
+                          <a href="{{ block.settings.direction_link }}" class="store-card__link" target="_blank">
+                            {{ block.settings.direction_text | default: 'Get Direction' }} 
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                              <line x1="7" y1="17" x2="17" y2="7"></line>
+                              <polyline points="7 7 17 7 17 17"></polyline>
+                            </svg>
+                          </a>
+                        {% endif %}
+                      </div>
+                      <div class="store-card__right">
+                        <div class="store-card__address">{{ block.settings.address }}</div>
+                        <div class="store-card__contact">
+                          {% if block.settings.phone != blank %}
+                            <a href="tel:{{ block.settings.phone }}" class="store-card__phone">{{ block.settings.phone }}</a>
+                          {% endif %}
+                          {% if block.settings.email != blank %}
+                            <a href="mailto:{{ block.settings.email }}" class="store-card__email">{{ block.settings.email }}</a>
+                          {% endif %}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initStoresSlider() {
+    const swiperLibrary = window.Swiper;
+    if (!swiperLibrary) {
+      setTimeout(initStoresSlider, 100);
+      return;
+    }
+
+    const sliderId = 'stores-slider-{{ section.id }}';
+    const sliderElement = document.getElementById(sliderId);
+    
+    if (sliderElement && !sliderElement.classList.contains('swiper-initialized')) {
+      new Swiper(sliderElement, {
+        slidesPerView: 1.2,
+        spaceBetween: 15,
+        grabCursor: true,
+        observer: true,
+        observeParents: true,
+        breakpoints: {
+          640: {
+            slidesPerView: 2.2,
+            spaceBetween: 20,
+          },
+          1024: {
+            slidesPerView: 3,
+            spaceBetween: 30,
+          }
+        }
+      });
+      sliderElement.classList.add('swiper-initialized');
+    }
+  }
+
+  {% if use_slider %}
+    document.addEventListener('DOMContentLoaded', initStoresSlider);
+    document.addEventListener('shopify:section:load', initStoresSlider);
+    // Initial check for editor
+    if (window.Shopify && window.Shopify.designMode) {
+      initStoresSlider();
+    }
+  {% endif %}
+</script>
+
+{% schema %}
+{
+  "name": "Stores Across India",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image (Globe)"
+    },
+    {
+      "type": "range",
+      "id": "desktop_bg_height",
+      "min": 200,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "label": "Desktop Background Height",
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "mobile_bg_height",
+      "min": 150,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "label": "Mobile Background Height",
+      "default": 350
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "default": "Stores across India"
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "View All Link"
+    },
+    {
+      "type": "text",
+      "id": "view_all_text",
+      "label": "View All Text",
+      "default": "View All"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#f9f9f9"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_slider",
+      "label": "Enable Slider on Desktop",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "min": 300,
+      "max": 700,
+      "step": 10,
+      "unit": "px",
+      "label": "Store Image Height",
+      "default": 480
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "store",
+      "name": "Store Location",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Store Image"
+        },
+        {
+          "type": "text",
+          "id": "city",
+          "label": "City Name",
+          "default": "Delhi"
+        },
+        {
+          "type": "textarea",
+          "id": "address",
+          "label": "Address",
+          "default": "M block market, M 67, Block M, Greater Kailash II, New Delhi 110048"
+        },
+        {
+          "type": "url",
+          "id": "direction_link",
+          "label": "Direction Link"
+        },
+        {
+          "type": "text",
+          "id": "direction_text",
+          "label": "Direction Link Text",
+          "default": "Get Direction"
+        },
+        {
+          "type": "text",
+          "id": "phone",
+          "label": "Phone Number"
+        },
+        {
+          "type": "text",
+          "id": "email",
+          "label": "Email Address"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Stores Across India",
+      "blocks": [
+        { "type": "store" },
+        { "type": "store" },
+        { "type": "store" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,852 @@
+{%- style -%}
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+  :root {
+    --b-header-height: 80px;
+    --b-font-main: 'Outfit', sans-serif;
+  }
+
+  .b-header-wrapper {
+    position: relative;
+    width: 100%;
+    z-index: 10000;
+  }
+
+  .b-header {
+    height: var(--b-header-height);
+    background-color: {{ section.settings.bg_color }};
+    color: {{ section.settings.text_color }};
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 100%;
+    box-sizing: border-box;
+    z-index: 9999;
+    position: relative;
+  }
+
+  .b-header__inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: 100%;
+  }
+
+  .b-header--sticky {
+    position: fixed;
+    top: 0;
+    left: 0;
+  }
+
+  .b-header--transparent:not(.b-header--scrolled) {
+    background-color: transparent;
+    color: {{ section.settings.transparent_text_color }};
+  }
+
+  .b-header--scrolled {
+    background-color: {{ section.settings.scrolled_bg_color }};
+    color: {{ section.settings.scrolled_text_color }};
+    height: 70px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+  }
+
+  /* Left Side: Nav Links */
+  .b-header__left {
+    display: flex;
+    gap: 35px;
+    align-items: center;
+  }
+
+  .b-header__nav-link {
+    text-decoration: none;
+    color: inherit;
+    font-size: {{ section.settings.nav_font_size }}px;
+    font-weight: {{ section.settings.nav_font_weight }};
+    font-family: var(--b-font-main);
+    letter-spacing: 0.05em;
+    transition: opacity 0.3s ease;
+    text-transform: capitalize;
+  }
+
+  .b-header__nav-link:hover {
+    opacity: 0.6;
+  }
+
+  /* Center: Logo */
+  .b-header__center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .b-header__logo-link {
+    display: flex;
+    align-items: center;
+  }
+
+  .b-header__logo-img {
+    max-width: {{ section.settings.logo_width }}px;
+    height: auto;
+    transition: max-width 0.3s ease;
+  }
+
+  .b-header__logo-svg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .b-header__logo-svg svg {
+    width: {{ section.settings.logo_width }}px;
+    height: auto;
+    max-height: {{ section.settings.logo_max_height }}px;
+    transition: width 0.3s ease;
+  }
+
+  .b-header--scrolled .b-header__logo-img,
+  .b-header--scrolled .b-header__logo-svg svg {
+    max-width: calc({{ section.settings.logo_width }}px * 0.85);
+    width: calc({{ section.settings.logo_width }}px * 0.85);
+  }
+
+  .b-header__logo-text {
+    font-size: 28px;
+    font-weight: 800;
+    font-family: var(--b-font-main);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin: 0;
+    line-height: 1;
+  }
+
+  /* Right Side: Icons */
+  .b-header__right {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 30px;
+    padding-left: 40px;
+  }
+
+  .b-header__icon-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+  }
+
+  .b-header__icon-item:hover {
+    opacity: 0.7;
+  }
+
+  .b-header__icon-item svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.2px;
+  }
+
+  /* Custom Brand Button */
+  .b-header__brand-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: {{ section.settings.brand_btn_bg }};
+    border: 1.5px solid {{ section.settings.brand_btn_accent }};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .b-header--transparent:not(.b-header--scrolled) .b-header__brand-btn {
+    background: rgba(var(--color-foreground), 0.1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid {{ section.settings.brand_btn_accent }};
+  }
+
+  .b-header--transparent:not(.b-header--scrolled) .b-header__logo-svg {
+    color: {{ section.settings.transparent_text_color }} !important;
+  }
+
+  .b-header__brand-btn img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+  }
+
+  .b-header__brand-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1);
+    pointer-events: none;
+  }
+
+  /* Cart Badge */
+  .b-header__cart-count {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    background: #ff3b30;
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    min-width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3px;
+  }
+
+  /* Mega Menu */
+  .b-megamenu {
+    position: fixed;
+    top: var(--b-header-height);
+    left: 0;
+    width: 100%;
+    background: #f1f1f1;
+    border-radius: 0 0 30px 30px;
+    z-index: 10001;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 25px 40px 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    max-height: calc(100vh - var(--b-header-height));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .b-header--menu-active {
+    background-color: #fff !important;
+    color: #000 !important;
+  }
+
+  .b-header--menu-active .b-header__logo-svg {
+    color: #000 !important;
+  }
+
+  .b-megamenu--active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .b-megamenu__inner {
+    max-width: 1600px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 40px;
+  }
+
+  .b-megamenu__col-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #000;
+    text-transform: capitalize;
+  }
+
+  .b-megamenu__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .b-megamenu__link {
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+  }
+
+  .b-megamenu__link:hover {
+    color: #000;
+  }
+
+  /* Pill Links */
+  .b-megamenu__list--pills {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .b-megamenu__pill {
+    display: inline-block;
+    padding: 8px 18px;
+    background: #fff;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #000;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+
+  .b-megamenu__pill:hover {
+    background: #000;
+    color: #fff;
+  }
+
+  /* Color Swatches */
+  .b-megamenu__color-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .b-megamenu__color-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #666;
+    text-transform: uppercase;
+    width: 70px;
+  }
+
+  .b-megamenu__swatch-list {
+    display: flex;
+    gap: 4px;
+  }
+
+  .b-megamenu__swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+  }
+
+  /* Hamburger Menu (Pill Shape) */
+  .b-header__menu-toggle {
+    width: 65px;
+    height: 36px;
+    border-radius: 20px;
+    background: #f1f1f1;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    color: #000;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .b-header__menu-toggle.is-active {
+    width: 36px;
+    border-radius: 50%;
+    background: #f1f1f1;
+  }
+
+  .b-header__menu-toggle span {
+    display: block;
+    width: 22px;
+    height: 1.2px;
+    background-color: currentColor;
+    transition: all 0.3s ease;
+  }
+
+  .b-header__menu-toggle.is-active span:first-child {
+    transform: translateY(1px) rotate(45deg);
+    width: 16px;
+  }
+
+  .b-header__menu-toggle.is-active span:last-child {
+    transform: translateY(-1px) rotate(-45deg);
+    width: 16px;
+  }
+
+  .b-header__icon-item svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 1px;
+  }
+
+  @media screen and (max-width: 990px) {
+    .b-header__left,
+    .b-header__icon-item:not(.b-header__cart-icon) {
+      display: none;
+    }
+
+    .b-header__brand-btn {
+      display: flex !important;
+    }
+
+    .b-header__right {
+      gap: 12px;
+      padding-left: 0;
+    }
+
+    .b-header__logo-img {
+      max-width: 120px;
+    }
+
+    .b-megamenu__inner {
+      grid-template-columns: repeat(2, 1fr);
+      padding: 30px 20px;
+      gap: 30px 20px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="b-header-wrapper">
+  <header class="b-header {% if section.settings.sticky %}b-header--sticky{% endif %} {% if section.settings.transparent_home and template == 'index' %}b-header--transparent{% endif %}" id="b-header-{{ section.id }}">
+    <div class="page-width b-header__inner">
+    
+    <div class="b-header__left">
+      {% for link in linklists[section.settings.menu].links %}
+        <a href="{{ link.url }}" class="b-header__nav-link">{{ link.title }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="b-header__center">
+      <a href="/" class="b-header__logo-link">
+        {% if section.settings.logo != blank %}
+          <img src="{{ section.settings.logo | image_url: width: 400 }}" 
+               alt="{{ shop.name }}" 
+               class="b-header__logo-img"
+               width="{{ section.settings.logo_width }}"
+               height="{{ section.settings.logo_width | divided_by: section.settings.logo.aspect_ratio }}">
+        {% else %}
+          <div class="b-header__logo-svg" style="color: {{ section.settings.logo_color }};">
+            <svg onclick="window.location.href='/'" class="mob-h-svg" xmlns="http://www.w3.org/2000/svg" width="140" height="21.824" viewBox="0 0 140 21.824">
+              <g id="Group_1" data-name="Group 1" transform="translate(667 -1235)" style="mix-blend-mode: normal;isolation: isolate">
+                  <path id="Path_44" data-name="Path 44" d="M216.967,118.832v-21.1h10.7q8.263,0,8.263,5.178,0,3.679-4.986,4.714,6.008,1.052,6.008,5.6,0,5.607-8.087,5.607Zm6.977-11.915h2.15q2.977,0,2.978-3.865,0-3.569-3.154-3.57h-1.974Zm0,10.169h1.99q3.911,0,3.911-3.925,0-4.5-4.034-4.5h-1.868Z" transform="translate(-883.967 1137.636)" fill="currentColor"></path>
+                  <path id="Path_45" data-name="Path 45" d="M247.023,97.735v18.98h9.885v2.117H240.046v-21.1Z" transform="translate(-886.174 1137.636)" fill="currentColor"></path>
+                  <path id="Path_46" data-name="Path 46" d="M276.384,97.735v14.158q0,7.281-9.18,7.279-9.144,0-9.144-7.279V97.735h6.977v14.348q0,2.783.9,3.8t3.357,1.019q4.739,0,4.739-5.008V97.735Z" transform="translate(-887.897 1137.636)" fill="currentColor"></path>
+                  <path id="Path_47" data-name="Path 47" d="M290.235,97.325q10.5,0,10.5,10.913t-10.694,10.91q-10.693,0-10.7-11.158Q279.346,97.327,290.235,97.325Zm-.193,1.685a2.635,2.635,0,0,0-2.67,1.909q-.694,1.908-.7,7.319t.7,7.317a2.822,2.822,0,0,0,5.336,0q.695-1.909.7-7.317t-.7-7.311A2.635,2.635,0,0,0,290.041,99.01Z" transform="translate(-889.932 1137.675)" fill="currentColor"></path>
+                  <path id="Path_48" data-name="Path 48" d="M304.412,118.831v-21.1h10.343a12.178,12.178,0,0,1,6.448,1.492,4.522,4.522,0,0,1,2.414,4q0,3.834-5.18,4.992a7.191,7.191,0,0,1,3.445,1.9,8.512,8.512,0,0,1,1.065,4.018q.335,3.556,1.357,4.7h-7.576a8.27,8.27,0,0,1-.724-3.663l-.035-1.252-.035-1.576q0-3.648-3.346-3.647h-1.2v10.138Zm6.977-11.885h1.41q3.964,0,3.964-3.632T312.8,99.682h-1.41Z" transform="translate(-892.329 1137.637)" fill="currentColor"></path>
+                  <path id="Path_49" data-name="Path 49" d="M345.2,97.735v21.1h-5.336l-10.046-13.351v13.353h-2.343v-21.1h4.422l10.959,14.421V97.735Z" transform="translate(-894.534 1137.636)" fill="currentColor"></path>
+                  <path id="Path_50" data-name="Path 50" d="M359.143,109.521h-3.471v5.193a2.264,2.264,0,0,0,2.59,2.532,2.954,2.954,0,0,0,2.984-1.809q.784-1.809.783-6.846,0-5.392-.969-7.372a3.645,3.645,0,0,0-3.612-1.979q-3.593,0-3.928,3.725l-.053,1.144v.51l-3.277-1.314q1.447-5.969,8.1-5.969a11.191,11.191,0,0,1,8.185,3.068,10.748,10.748,0,0,1,3.127,8.029q0,5.1-2.952,7.905t-8.29,2.8a11.458,11.458,0,0,1-6.15-1.809l-.758,1.452h-2.219v-11.4h9.9Z" transform="translate(-896.615 1137.675)" fill="currentColor"></path>
+              </g>
+            </svg>
+          </div>
+        {% endif %}
+      </a>
+    </div>
+
+    <div class="b-header__right">
+      {% if section.settings.show_brand_btn %}
+        <a href="{{ section.settings.brand_btn_link }}" class="b-header__icon-item b-header__brand-btn">
+          {% if section.settings.brand_btn_img != blank %}
+            <img src="{{ section.settings.brand_btn_img | image_url: width: 64 }}" alt="Brand Icon">
+          {% else %}
+             <svg xmlns="http://www.w3.org/2000/svg" width="21.437" height="19.03" viewBox="0 0 21.437 19.03">
+               <path id="Path_772" data-name="Path 772" d="M51.669,81.8a5.889,5.889,0,0,0-.139-.654,4.05,4.05,0,0,0-.288-.713,3.348,3.348,0,0,0-1.412-1.381c-.1-.05-.205-.106-.311-.152a3.276,3.276,0,0,0-.429-.169c-.281-.076-.565-.146-.852-.2-.236-.043-.478-.052-.716-.081a8.827,8.827,0,0,0-2.211.057,4.8,4.8,0,0,0-1.195.3c-.182.074-.363.149-.539.238a3.021,3.021,0,0,0-.675.464c-.1.092-.191.2-.289.292-.019.019-.052.043-.073.038s-.041-.04-.049-.066a.339.339,0,0,1-.009-.1c0-.193.006-.387,0-.58a6.415,6.415,0,0,0-.1-1.308,3.544,3.544,0,0,0-.125-.5c-.054-.144-.1-.293-.166-.43a2.275,2.275,0,0,0-.336-.5,1.976,1.976,0,0,0-.783-.546,2.094,2.094,0,0,0-.687-.155,3.46,3.46,0,0,0-1.274.109,2.276,2.276,0,0,0-.572.282,2.314,2.314,0,0,0-.729.853,3.041,3.041,0,0,0-.28.73.472.472,0,0,1-.159.291.368.368,0,0,1-.045-.095,1.712,1.712,0,0,0-.124-.4,2.536,2.536,0,0,0-.3-.563,1.818,1.818,0,0,0-.6-.554,1.238,1.238,0,0,0-.413-.171,1.688,1.688,0,0,1-.176-.041,2.4,2.4,0,0,0-1.308.082,1.618,1.618,0,0,0-.559.307,2.188,2.188,0,0,0-.632.861,2.766,2.766,0,0,0-.148.437q-.043.181-.084.363c-.024.1-.042.21-.066.314a1.537,1.537,0,0,0-.05.2c-.009.111-.006.223-.007.335v4.061c0,.163,0,.327,0,.49a.132.132,0,0,1-.085.14c-.2.095-.4.191-.592.3a4.243,4.243,0,0,0-.456.31,2.576,2.576,0,0,0-.556.586,5.236,5.236,0,0,0-.283.458,3.27,3.27,0,0,0-.166.375,3.138,3.138,0,0,0-.2.69c-.015.106-.043.21-.066.314a.989.989,0,0,0-.045.2c0,.427,0,.851,0,1.276a.366.366,0,0,0,.02.152,2.045,2.045,0,0,1,.1.438c.046.2.1.4.16.6a4.1,4.1,0,0,0,.176.4,2.8,2.8,0,0,0,.422.658,3.371,3.371,0,0,0,1.3.958c.1.042.2.088.31.123a5.878,5.878,0,0,0,.613.19,8.136,8.136,0,0,0,1.056.158,9.319,9.319,0,0,0,1.711,0,5.19,5.19,0,0,0,.818-.1c.2-.054.409-.095.612-.15.123-.033.245-.076.364-.121a3.28,3.28,0,0,0,.4-.164,4.165,4.165,0,0,0,.536-.327c.175-.13.329-.288.491-.435.038-.035.05-.118.121-.089s.043.095.049.15a.237.237,0,0,1,0,.026c0,.223,0,.447-.005.67a6.789,6.789,0,0,0,.132,1.409.493.493,0,0,0,.028.112c.073.16.1.334.177.5a2.528,2.528,0,0,0,.322.537,1.946,1.946,0,0,0,.721.566,2.351,2.351,0,0,0,.762.213,5.872,5.872,0,0,0,.888,0,2.067,2.067,0,0,0,.607-.16,1.834,1.834,0,0,0,.526-.316,2.471,2.471,0,0,0,.613-.771,2.868,2.868,0,0,0,.277-.73.7.7,0,0,1,.065-.168,1.277,1.277,0,0,1,.095-.139c.026.082.044.132.058.184a1.227,1.227,0,0,0,.041.175,4.534,4.534,0,0,0,.3.611,1.892,1.892,0,0,0,.969.806,2.3,2.3,0,0,0,.592.118,2.445,2.445,0,0,0,1.145-.183,1.867,1.867,0,0,0,.338-.181,1.822,1.822,0,0,0,.433-.419A2.237,2.237,0,0,0,48.927,93a2.407,2.407,0,0,0,.159-.461c.026-.13.06-.258.088-.387.021-.1.039-.193.061-.289a1.385,1.385,0,0,0,.053-.208c.009-.142.007-.284.007-.425V86.87c0-.039,0-.077,0-.116a.107.107,0,0,1,.074-.118c.1-.04.2-.081.294-.13a3.491,3.491,0,0,0,.312-.178c.154-.1.308-.2.455-.312a2.571,2.571,0,0,0,.556-.586,5.231,5.231,0,0,0,.283-.458,4.271,4.271,0,0,0,.364-1.065c.016-.11.046-.218.071-.326a.853.853,0,0,0,.04-.173q0-.651,0-1.3a.855.855,0,0,0-.041-.186C51.692,81.881,51.676,81.84,51.669,81.8ZM33.586,79.909a1.05,1.05,0,0,1,.582-.883,1.715,1.715,0,0,1,.775-.2c.2,0,.4,0,.592,0a1.613,1.613,0,0,1,.469.075,2.009,2.009,0,0,1,.4.14,1.09,1.09,0,0,1,.5.518,1.075,1.075,0,0,1,.091.437q0,.361,0,.722a.49.49,0,0,1-.006.077c-.016.1-.043.123-.145.123l-.747,0h-.812v0H33.75c-.134,0-.169-.027-.17-.166a8.359,8.359,0,0,1,.007-.837Zm5.908,8.058a1.04,1.04,0,0,1-.5.561,2.653,2.653,0,0,1-.419.157.97.97,0,0,1-.137.037c-.139.027-.278.054-.417.076-.114.018-.23.027-.345.046a11.076,11.076,0,0,1-1.517.081c-.275.007-.55,0-.824,0v.012c-.554-.011-1.108-.017-1.662-.034-.227-.007-.453-.039-.679-.062q-.211-.021-.422-.049c-.071-.009-.144-.024-.215-.039a3.377,3.377,0,0,1-.337-.085,1.282,1.282,0,0,1-.75-.528.969.969,0,0,1-.151-.459,1.212,1.212,0,0,1,.122-.636.95.95,0,0,1,.325-.359,2.031,2.031,0,0,1,.674-.27,9.875,9.875,0,0,1,1.827-.2c.924-.026,1.847-.027,2.769.007.308.012.615.067.924.082a3.919,3.919,0,0,1,.848.15,1.283,1.283,0,0,1,.8.524.934.934,0,0,1,.125.294,1.23,1.23,0,0,1-.036.7Zm.376-5.6c-.176,0-.352-.008-.528-.008a1.45,1.45,0,0,1-1.052-.471,1.839,1.839,0,0,1-.471-.8,1.612,1.612,0,0,1-.047-.433c0-.237.012-.473.03-.708a1.389,1.389,0,0,1,.61-1.1,1.706,1.706,0,0,1,.687-.272,3.609,3.609,0,0,1,.831-.082c.162.011.324.035.485.055a1.562,1.562,0,0,1,.177.036,1.3,1.3,0,0,1,.874.619,1.593,1.593,0,0,1,.212.811c0,.159,0,.318,0,.477h.007c0,.215.012.43,0,.644a1.287,1.287,0,0,1-.905,1.138,3.424,3.424,0,0,1-.907.094Zm4.408,7.42c-.014.171-.016.343-.024.515a1.407,1.407,0,0,1-.6,1.155,1.715,1.715,0,0,1-.684.28,3.355,3.355,0,0,1-.921.079,3.732,3.732,0,0,1-.71-.118,1.238,1.238,0,0,1-.685-.476,2.293,2.293,0,0,1-.173-.341,1.867,1.867,0,0,1-.11-.8c0-.279-.015-.559-.006-.838a1.271,1.271,0,0,1,.539-1.022,1.344,1.344,0,0,1,.683-.247c.213-.021.428-.028.643-.041v.012c.142,0,.284,0,.425,0a1.575,1.575,0,0,1,1.384.843,2.66,2.66,0,0,1,.123.24,1.405,1.405,0,0,1,.114.755Zm4.184.657a1.032,1.032,0,0,1-.567.836,1.728,1.728,0,0,1-.812.209c-.159,0-.318-.005-.476,0a2.19,2.19,0,0,1-.77-.132,1.094,1.094,0,0,1-.627-.487.839.839,0,0,1-.139-.41c0-.3-.008-.592-.011-.888a.324.324,0,0,1,.007-.064c.018-.092.045-.114.139-.114h1.558v0H48.31c.123,0,.161.026.163.146a7.7,7.7,0,0,1-.011.9Zm2.468-7.56a1.017,1.017,0,0,1-.479.767,2.967,2.967,0,0,1-.406.191,1.085,1.085,0,0,1-.213.047,10.055,10.055,0,0,1-2.148.216c-.713.007-1.426.007-2.139,0-.343-.006-.685-.046-1.027-.071-.073-.005-.145-.022-.218-.024a3.194,3.194,0,0,1-.86-.15,1.245,1.245,0,0,1-.771-.5,1.044,1.044,0,0,1-.144-.313,1.209,1.209,0,0,1,.033-.7,1.022,1.022,0,0,1,.5-.562,1.13,1.13,0,0,1,.417-.161c.063-.007.123-.038.187-.047.233-.038.467-.068.7-.107a10.8,10.8,0,0,1,1.542-.082c.275-.006.55,0,.824,0v-.017c.627.016,1.254.017,1.88.053.379.022.757.095,1.135.149a1.577,1.577,0,0,1,.287.069,1.294,1.294,0,0,1,.752.525.84.84,0,0,1,.151.445c0,.088.007.179,0,.268Z" transform="translate(-30.307 -75.636)" fill="currentColor"></path>
+             </svg>
+          {% endif %}
+        </a>
+      {% endif %}
+
+      {% if section.settings.show_location %}
+        <a href="/pages/store-locator" class="b-header__icon-item" title="Store Locator">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+          </svg>
+        </a>
+      {% endif %}
+
+      {% if section.settings.show_search %}
+        <a href="/search" class="b-header__icon-item" title="Search">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+          </svg>
+        </a>
+      {% endif %}
+
+      {% if shop.customer_accounts_enabled %}
+        <a href="/account" class="b-header__icon-item" title="Account">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+          </svg>
+        </a>
+      {% endif %}
+
+      {% if section.settings.show_wishlist %}
+        <a href="/pages/wishlist" class="b-header__icon-item" title="Wishlist">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
+          </svg>
+        </a>
+      {% endif %}
+
+      {% if section.settings.show_cart %}
+        <a href="/cart" class="b-header__icon-item b-header__cart-icon" title="Cart" style="position: relative;">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+          </svg>
+          {% if cart.item_count > 0 %}
+            <span class="b-header__cart-count">{{ cart.item_count }}</span>
+          {% endif %}
+        </a>
+      {% endif %}
+
+      <button class="b-header__menu-toggle" aria-label="Menu" id="b-menu-toggle-{{ section.id }}">
+        <span class="line-1"></span>
+        <span class="line-2"></span>
+      </button>
+    </div>
+    </div>
+  </header>
+
+  <div class="b-megamenu" id="b-megamenu-{{ section.id }}">
+    <div class="b-megamenu__inner">
+      {% for block in section.blocks %}
+        <div class="b-megamenu__col" {{ block.shopify_attributes }}>
+          <h3 class="b-megamenu__col-title">{{ block.settings.heading }}</h3>
+          
+          {% case block.type %}
+            {% when 'simple_links' %}
+              <ul class="b-megamenu__list">
+                {% if block.settings.menu != blank %}
+                  {% for link in linklists[block.settings.menu].links %}
+                    <li><a href="{{ link.url }}" class="b-megamenu__link">{{ link.title }}</a></li>
+                  {% endfor %}
+                {% endif %}
+              </ul>
+              
+            {% when 'pill_links' %}
+              <div class="b-megamenu__list b-megamenu__list--pills">
+                {% if block.settings.menu != blank %}
+                  {% for link in linklists[block.settings.menu].links %}
+                    <a href="{{ link.url }}" class="b-megamenu__pill">{{ link.title }}</a>
+                  {% endfor %}
+                {% endif %}
+              </div>
+
+            {% when 'color_shop' %}
+              <div class="b-megamenu__colors">
+                {% for i in (1..6) %}
+                  {% capture color_label_key %}color_label_{{ i }}{% endcapture %}
+                  {% capture color_code_key %}color_code_{{ i }}{% endcapture %}
+                  {% assign color_label = block.settings[color_label_key] %}
+                  {% assign color_code = block.settings[color_code_key] %}
+                  
+                  {% if color_label != blank %}
+                    <div class="b-megamenu__color-item">
+                      <span class="b-megamenu__color-label">{{ color_label }}</span>
+                      <div class="b-megamenu__swatch-list">
+                        {% for dot in (1..5) %}
+                          <div class="b-megamenu__swatch" style="background: {{ color_code }}; opacity: {{ dot | times: 0.2 }};"></div>
+                        {% endfor %}
+                      </div>
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+          {% endcase %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const header = document.getElementById('b-header-{{ section.id }}');
+    const toggle = document.getElementById('b-menu-toggle-{{ section.id }}');
+    const megamenu = document.getElementById('b-megamenu-{{ section.id }}');
+    
+    // Scroll logic
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 20) {
+        header.classList.add('b-header--scrolled');
+      } else {
+        header.classList.remove('b-header--scrolled');
+      }
+    });
+
+    // Toggle logic
+    toggle.addEventListener('click', function() {
+       toggle.classList.toggle('is-active');
+       header.classList.toggle('b-header--menu-active');
+       megamenu.classList.toggle('b-megamenu--active');
+       document.body.classList.toggle('overflow-hidden');
+    });
+
+    // Close on escape
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && megamenu.classList.contains('b-megamenu--active')) {
+        toggle.click();
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "B-Header",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "Sticky Header",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_home",
+      "label": "Transparent on Home Page",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text/Icon Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "logo_color",
+      "label": "Logo Color (for SVG)",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "brand_btn_bg",
+      "label": "Brand Button Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "brand_btn_accent",
+      "label": "Brand Button Accent (Ring)",
+      "default": "#0066ff"
+    },
+    {
+      "type": "color",
+      "id": "scrolled_bg_color",
+      "label": "Scrolled Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "scrolled_text_color",
+      "label": "Scrolled Text/Icon Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "transparent_text_color",
+      "label": "Transparent Header Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Image"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 50,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "label": "Logo Width",
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "logo_max_height",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Logo Max Height",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Left Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "range",
+      "id": "nav_font_size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Nav Font Size",
+      "default": 13
+    },
+    {
+      "type": "select",
+      "id": "nav_font_weight",
+      "label": "Nav Font Weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "header",
+      "content": "Right Icons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_brand_btn",
+      "label": "Show Brand Button",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "brand_btn_img",
+      "label": "Brand Button Image",
+      "info": "Upload a small logo for the circular button"
+    },
+    {
+      "type": "url",
+      "id": "brand_btn_link",
+      "label": "Brand Button Link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_location",
+      "label": "Show Location Icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show Search Icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist",
+      "label": "Show Wishlist Icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "Show Cart Icon",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "simple_links",
+      "name": "Simple Links",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Column Heading"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Select Menu"
+        }
+      ]
+    },
+    {
+      "type": "pill_links",
+      "name": "Pill Categories",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Column Heading"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Select Menu"
+        }
+      ]
+    },
+    {
+      "type": "color_shop",
+      "name": "Shop By Color",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Column Heading",
+          "default": "Shop by color"
+        },
+        { "type": "header", "content": "Color 1" },
+        { "type": "text", "id": "color_label_1", "label": "Label", "default": "BLUES" },
+        { "type": "color", "id": "color_code_1", "label": "Color", "default": "#0066ff" },
+        { "type": "header", "content": "Color 2" },
+        { "type": "text", "id": "color_label_2", "label": "Label", "default": "BROWNS" },
+        { "type": "color", "id": "color_code_2", "label": "Color", "default": "#8B4513" },
+        { "type": "header", "content": "Color 3" },
+        { "type": "text", "id": "color_label_3", "label": "Label", "default": "GREENS" },
+        { "type": "color", "id": "color_code_3", "label": "Color", "default": "#00ff00" },
+        { "type": "header", "content": "Color 4" },
+        { "type": "text", "id": "color_label_4", "label": "Label", "default": "NEUTRALS" },
+        { "type": "color", "id": "color_code_4", "label": "Color", "default": "#333333" },
+        { "type": "header", "content": "Color 5" },
+        { "type": "text", "id": "color_label_5", "label": "Label", "default": "PURPLES" },
+        { "type": "color", "id": "color_code_5", "label": "Color", "default": "#9b59b6" },
+        { "type": "header", "content": "Color 6" },
+        { "type": "text", "id": "color_label_6", "label": "Label", "default": "REDS" },
+        { "type": "color", "id": "color_code_6", "label": "Color", "default": "#e74c3c" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "B-Header",
+      "blocks": [
+        { "type": "simple_links", "settings": { "heading": "New Arrivals" } },
+        { "type": "pill_links", "settings": { "heading": "Top" } },
+        { "type": "pill_links", "settings": { "heading": "Bottom" } },
+        { "type": "color_shop" }
+      ]
+    }
+  ]
+}
+{% endschema %}

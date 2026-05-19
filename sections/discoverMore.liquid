@@ -1,0 +1,1074 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+{%- style -%}
+  .discover-more-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.section_bg }};
+  }
+
+  .discover-more__block {
+    padding: 15px;
+    border-radius: 24px;
+    overflow: hidden;
+    width: 100%;
+    max-width: 100vw;
+  }
+
+  .discover-more__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+  }
+
+  .discover-more__title {
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0;
+    font-family: 'Outfit', sans-serif;
+  }
+
+  .discover-more__view-all {
+    text-decoration: none;
+    background-color: rgb(var(--color-button));
+    color: rgb(var(--color-button-text));
+    font-size: 10px;
+    font-weight: 500;
+    padding: 4px 18px;
+    border: 1px solid rgb(var(--color-button));
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    text-transform: capitalize;
+  }
+
+  .discover-more__view-all:hover {
+    background: transparent;
+    color: rgb(var(--color-button));
+  }
+
+  .product-card {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    background: transparent;
+    transition: transform 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
+  }
+
+  .discover-more__slider {
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+  }
+
+  .discover-more__slider .swiper-wrapper {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: 100%;
+  }
+
+  .discover-more__slider:not(.swiper-initialized) .swiper-slide {
+    width: 45% !important;
+    flex-shrink: 0 !important;
+  }
+
+  @media (min-width: 640px) {
+    .discover-more__slider:not(.swiper-initialized) .swiper-slide {
+      width: 45% !important;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .discover-more__slider:not(.swiper-initialized) .swiper-slide {
+      width: 25% !important;
+    }
+  }
+
+  .product-card__media-wrapper {
+    position: relative;
+    padding-top: 125%; /* 5/4 Aspect Ratio Hack */
+    height: 0;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #f5f5f5;
+  }
+
+  .product-card__media-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .product-card__media-slider .swiper-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+  }
+
+  .product-card__media-slider .swiper-slide {
+    width: 100% !important;
+    height: 100% !important;
+    flex-shrink: 0;
+  }
+
+  .product-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .product-card:hover .product-card__image {
+    transform: scale(1.05);
+  }
+
+  .product-card__info {
+    padding: 12px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .product-card__title {
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0 0 4px;
+    color: inherit;
+    text-decoration: none;
+    display: block;
+    font-family: 'Outfit', sans-serif;
+  }
+
+  .product-card__price {
+    font-size: 13px;
+    font-weight: 400;
+    margin: 0;
+    opacity: 0.8;
+  }
+
+  .product-card__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .product-card__add {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+  }
+
+  .product-card__add:hover {
+    opacity: 1;
+  }
+
+  .product-card__bookmark {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 2;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+  }
+
+  .product-card__badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: ;
+    background: white;
+    color: black;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  /* Swiper Dots */
+  .product-card__pagination {
+    position: absolute !important;
+    bottom: 12px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 10;
+    display: flex;
+    gap: 5px;
+  }
+
+  .product-card__pagination .swiper-pagination-bullet {
+    width: 5px;
+    height: 5px;
+    background: white !important;
+    opacity: 0.5 !important;
+    margin: 0 !important;
+    transition: all 0.3s ease;
+  }
+
+  .product-card__pagination .swiper-pagination-bullet-active {
+    opacity: 1 !important;
+    width: 10px;
+    border-radius: 3px;
+    background: #fff !important;
+  }
+
+  .product-media-prev,
+  .product-media-next {
+    width: 32px;
+    height: 32px;
+    background: rgba(0, 0, 0, 0.4) !important;
+    backdrop-filter: blur(8px);
+    border-radius: 50%;
+    color: #fff !important;
+    opacity: 0 !important;
+    visibility: hidden;
+    z-index: 10 !important;
+    transition: all 0.3s ease;
+    margin: 0 !important;
+    transform: translateY(-50%);
+    top: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: absolute;
+  }
+
+  .product-card:hover .product-media-prev,
+  .product-card:hover .product-media-next {
+    opacity: 1 !important;
+    visibility: visible;
+  }
+
+  .product-media-prev:hover,
+  .product-media-next:hover {
+    background: rgba(0, 0, 0, 0.7) !important;
+  }
+
+  .product-media-prev { left: 10px; }
+  .product-media-next { right: 10px; }
+
+  .product-media-prev svg,
+  .product-media-next svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2.5;
+  }
+
+  .product-media-prev:after, .product-media-next:after {
+    display: none;
+  }
+
+  .product-card__media-slider .swiper-button-prev { left: 8px; }
+  .product-card__media-slider .swiper-button-next { right: 8px; }
+
+  .product-card__pagination {
+    bottom: 10px !important;
+    left: 50% !important;
+    transform: translateX(-50%);
+    width: auto !important;
+  }
+
+  /* Navigation */
+  .swiper-button-prev, .swiper-button-next {
+    color: rgb(var(--color-foreground));
+    width: 35px;
+    height: 35px;
+    background: rgb(var(--color-background));
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+  }
+
+  .swiper-button-prev:after, .swiper-button-next:after {
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  .swiper-button-disabled {
+    opacity: 0 !important;
+    pointer-events: none;
+  }
+
+  @media (max-width: 768px) {
+    .discover-more__title {
+      font-size: 12px;
+    }
+    .discover-more__slider {
+      padding: 0 15px 30px;
+    }
+    .discover-more__header {
+        padding: 0 15px;
+    }
+  }
+  .discover-more__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    padding-bottom: 20px;
+    margin-top: 0; /* Reset margin, handle in block */
+  }
+
+  .discover-more__grid .product-card {
+    height: auto;
+  }
+
+  @media (max-width: 1024px) {
+    .discover-more__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .discover-more__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .discover-more__block {
+      padding: 10px;
+    }
+  }
+  /* Quick View Modal */
+  .b-quickview {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 95%;
+    max-width: 480px;
+    background: #fff;
+    z-index: 2000;
+    transform: translateY(20px) scale(0.9);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    padding: 30px;
+    border-radius: 30px;
+    font-family: 'Outfit', sans-serif;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .b-quickview__body {
+    overflow-y: auto;
+    flex-grow: 1;
+    margin: 15px 0;
+    padding-right: 5px;
+  }
+
+  .b-quickview__body::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .b-quickview__body::-webkit-scrollbar-thumb {
+    background: #eee;
+    border-radius: 10px;
+  }
+
+  .b-quickview--open {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  @media (max-width: 640px) {
+    .b-quickview {
+      left: 50%;
+      bottom: 20px;
+      transform: translate(-50%, 20px) scale(0.9);
+      width: calc(100% - 40px);
+    }
+    .b-quickview--open {
+      transform: translate(-50%, 0) scale(1);
+    }
+  }
+
+  .b-quickview__overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
+    z-index: 1999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .b-quickview__overlay--open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .b-quickview__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+  }
+
+  .b-quickview__title {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 5px;
+    color: #000;
+    font-family: 'Outfit', sans-serif;
+  }
+
+  .b-quickview__price {
+    font-size: 15px;
+    color: #666;
+    margin: 0;
+  }
+
+  .b-quickview__size-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .b-quickview__size-guide {
+    font-size: 11px;
+    font-weight: 700;
+    background: #000;
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .b-quickview__variants {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+
+  .b-quickview__variant-btn {
+    border: 1px solid #eee;
+    background: #fff;
+    padding: 10px 25px;
+    min-width: 70px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 25px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    color: #000;
+  }
+
+  .b-quickview__variant-btn:hover:not(.b-quickview__variant-btn--disabled) {
+    border-color: #000;
+  }
+
+  .b-quickview__variant-btn--selected {
+    background: #1a1a1a;
+    color: #fff;
+    border-color: #1a1a1a;
+  }
+
+  .b-quickview__variant-btn--disabled {
+    color: #ccc;
+    background: #f9f9f9;
+    border-color: #eee;
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+
+  .b-quickview__footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+
+  .b-quickview__btn {
+    padding: 18px;
+    border-radius: 35px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .b-quickview__btn--add {
+    background: #fff;
+    border: 1px solid #eee;
+    color: #000;
+  }
+
+  .b-quickview__btn--buy {
+    background: #000;
+    border: 1px solid #000;
+    color: #fff;
+  }
+
+  .b-quickview__btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #f5f5f5;
+    border-color: #eee;
+    color: #999;
+  }
+
+  .b-quickview__close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+  }
+
+  .b-quickview__close:hover {
+    transform: rotate(90deg);
+  }
+{%- endstyle -%}
+
+<section class="discover-more-{{ section.id }} discover-more color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    {% for block in section.blocks %}
+    {%- assign collection = block.settings.collection -%}
+    <div class="discover-more__block color-{{ block.settings.color_scheme }} gradient" {{ block.shopify_attributes }}>
+      {% if block.settings.show_header %}
+        <div class="discover-more__header">
+          <h2 class="discover-more__title">
+            {% if block.settings.title != blank %}
+              {{ block.settings.title }}
+            {% else %}
+              {{ collection.title }}
+            {% endif %}
+          </h2>
+          <a href="{{ collection.url }}" class="discover-more__view-all">Discover more</a>
+        </div>
+      {% endif %}
+
+      {%- assign products_count = collection.products.size -%}
+      {%- assign use_slider = false -%}
+      {%- if block.settings.enable_slider and products_count > 4 -%}
+        {%- assign use_slider = true -%}
+      {%- endif -%}
+
+      <div class="{% if use_slider %}swiper discover-more__slider{% else %}discover-more__grid{% endif %}" id="slider-{{ block.id }}">
+        <div class="{% if use_slider %}swiper-wrapper{% else %}discover-more__grid-inner{% endif %}" style="{% unless use_slider %}display: contents;{% endunless %}">
+          {% if collection != blank %}
+            {% for product in collection.products limit: block.settings.limit %}
+              <div class="{% if use_slider %}swiper-slide{% else %}grid-item{% endif %}">
+                <div class="product-card">
+                  {% if product.available == false %}
+                    <span class="product-card__badge">Sold Out</span>
+                  {% endif %}
+                  
+                  <button class="product-card__bookmark" aria-label="Add to wishlist">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                  </button>
+
+                  <div class="product-card__media-wrapper">
+                    <div class="swiper product-card__media-slider">
+                      <div class="swiper-wrapper">
+                        {% for media in product.media limit: 3 %}
+                          <div class="swiper-slide">
+                            <a href="{{ product.url }}" style="display: block; height: 100%; width: 100%;">
+                              <img src="{{ media.preview_image | image_url: width: 800 }}" 
+                                   alt="{{ product.title }}" 
+                                   class="product-card__image"
+                                   loading="lazy">
+                            </a>
+                          </div>
+                        {% endfor %}
+                      </div>
+                      {% if product.media.size > 1 %}
+                        <div class="swiper-pagination product-card__pagination"></div>
+                        <div class="product-media-prev">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <div class="product-media-next">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+
+                  <div class="product-card__info">
+                    <div class="product-card__details">
+                      <a href="{{ product.url }}" class="product-card__title">{{ product.title }}</a>
+                      <p class="product-card__price">{{ product.price | money_with_currency }}</p>
+                    </div>
+                    <div class="product-card__actions">
+                      <button class="product-card__add b-quickview-trigger" 
+                        aria-label="Add to cart"
+                        data-product-url="{{ product.url }}"
+                        data-product-id="{{ product.id }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          {% else %}
+            {% for i in (1..4) %}
+                <div class="swiper-slide">
+                    <div class="product-card">
+                        <div class="product-card__media-wrapper">
+                            {{ 'product-' | append: i | placeholder_svg_tag: 'placeholder-svg' }}
+                        </div>
+                        <div class="product-card__info">
+                            <div class="product-card__details">
+                                <span class="product-card__title">Example Product {{ i }}</span>
+                                <p class="product-card__price">RS. 5,000</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+          {% endif %}
+        </div>
+        
+        {% if use_slider %}
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="b-quickview__overlay"></div>
+<div class="b-quickview" id="b-quickview">
+  <button class="b-quickview__close" aria-label="Close">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+  </button>
+
+  <div class="b-quickview__header">
+    <div>
+      <h3 class="b-quickview__title">Product Title</h3>
+      <p class="b-quickview__price">RS. 0,00</p>
+    </div>
+  </div>
+
+  <div class="b-quickview__body">
+    <div class="b-quickview__size-header" id="b-quickview-option-header">
+      <span style="font-size: 14px; font-weight: 500;" id="b-quickview-option-name">Select Size</span>
+      <span class="b-quickview__size-guide">Size Guide</span>
+    </div>
+
+    <div class="b-quickview__variants" id="b-quickview-variants">
+      <!-- Variants will be loaded here -->
+    </div>
+  </div>
+
+  <div class="b-quickview__footer">
+    <button class="b-quickview__btn b-quickview__btn--add" id="b-quickview-add">Add to Bag</button>
+    <button class="b-quickview__btn b-quickview__btn--buy" id="b-quickview-buy">Buy Now</button>
+  </div>
+</div>
+
+<script>
+  function initDiscoverMoreSlider() {
+    const swiperLibrary = window.Swiper;
+    if (!swiperLibrary) {
+      setTimeout(initDiscoverMoreSlider, 200);
+      return;
+    }
+
+    // Initialize main collection sliders
+    const collectionSliders = document.querySelectorAll('.discover-more__slider:not(.swiper-initialized)');
+    collectionSliders.forEach(slider => {
+      try {
+        const sliderId = slider.id;
+        new Swiper(slider, {
+          slidesPerView: 2.2,
+          spaceBetween: 15,
+          grabCursor: true,
+          observer: true,
+          observeParents: true,
+          navigation: {
+            nextEl: `#${sliderId} .swiper-button-next`,
+            prevEl: `#${sliderId} .swiper-button-prev`,
+          },
+          breakpoints: {
+            640: {
+              slidesPerView: 2.5,
+              spaceBetween: 20,
+            },
+            1024: {
+              slidesPerView: 4,
+              spaceBetween: 25,
+            }
+          },
+          on: {
+            init: function() {
+              slider.classList.add('swiper-initialized');
+              slider.style.display = 'block'; // Ensure it's visible
+              // Prevent navigation clicks from bubbling up to potentially nested links
+              slider.querySelectorAll('.swiper-button-next, .swiper-button-prev, .swiper-pagination').forEach(el => {
+                el.addEventListener('click', (e) => e.stopPropagation());
+              });
+            }
+          }
+        });
+      } catch (e) {
+        console.error('Collection Slider Error:', e);
+      }
+    });
+
+    // Initialize nested product media sliders
+    const mediaSliders = document.querySelectorAll('.product-card__media-slider:not(.swiper-initialized)');
+    mediaSliders.forEach(slider => {
+      try {
+        // Only initialize if there are multiple slides
+        if (slider.querySelectorAll('.swiper-slide').length < 2) {
+          slider.classList.add('swiper-initialized');
+          return;
+        }
+
+        new Swiper(slider, {
+          slidesPerView: 1,
+          nested: true,
+          loop: true,
+          observer: true,
+          observeParents: true,
+          pagination: {
+            el: slider.querySelector('.product-card__pagination'),
+            clickable: true,
+          },
+          navigation: {
+            nextEl: slider.querySelector('.product-media-next'),
+            prevEl: slider.querySelector('.product-media-prev'),
+          },
+          on: {
+            init: function() {
+              slider.classList.add('swiper-initialized');
+              // Prevent navigation clicks from bubbling up to the product link
+              slider.querySelectorAll('.product-media-next, .product-media-prev, .swiper-pagination').forEach(el => {
+                el.addEventListener('click', (e) => e.stopPropagation());
+              });
+            }
+          }
+        });
+      } catch (e) {
+        console.error('Media Slider Error:', e);
+      }
+    });
+  }
+
+  // Run on load
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    initDiscoverMoreSlider();
+  } else {
+    document.addEventListener('DOMContentLoaded', initDiscoverMoreSlider);
+  }
+
+  // Theme editor support
+  document.addEventListener('shopify:section:load', initDiscoverMoreSlider);
+
+  // Quick View Logic
+  const moneyFormat = {{ shop.money_format | json }};
+  const quickview = document.getElementById('b-quickview');
+  const overlay = document.querySelector('.b-quickview__overlay');
+  const closeBtn = document.querySelector('.b-quickview__close');
+  const variantContainer = document.getElementById('b-quickview-variants');
+  const addBtn = document.getElementById('b-quickview-add');
+  const buyBtn = document.getElementById('b-quickview-buy');
+  
+  let selectedVariantId = null;
+
+  function formatMoney(cents, format) {
+    if (typeof cents == 'string') cents = cents.replace('.', '');
+    let value = '';
+    const placeholderRegex = /{% raw %}{{{% endraw %}\s*(\w+)\s*{% raw %}}}{% endraw %}/;
+    const formatString = format || "{% raw %}${{amount}}{% endraw %}";
+
+    function formatWithDelimiters(number, precision, thousands, decimal) {
+      precision = precision || 2;
+      thousands = thousands || ',';
+      decimal   = decimal || '.';
+      if (isNaN(number) || number == null) return 0;
+      number = (number / 100.0).toFixed(precision);
+      let parts = number.split('.'),
+          dollars = parts[0].replace(/(\d)(?=(\d\d\d)+(?!\d))/g, '$1' + thousands),
+          cents = parts[1] ? (decimal + parts[1]) : '';
+      return dollars + cents;
+    }
+
+    const match = formatString.match(placeholderRegex);
+    if (!match) return cents;
+
+    switch(match[1]) {
+      case 'amount':
+        value = formatWithDelimiters(cents, 2);
+        break;
+      case 'amount_no_decimals':
+        value = formatWithDelimiters(cents, 0);
+        break;
+      case 'amount_with_comma_separator':
+        value = formatWithDelimiters(cents, 2, '.', ',');
+        break;
+      case 'amount_no_decimals_with_comma_separator':
+        value = formatWithDelimiters(cents, 0, '.', ',');
+        break;
+    }
+    return formatString.replace(placeholderRegex, value);
+  }
+
+  function openQuickView(productUrl) {
+    if (!productUrl) return;
+    const cleanUrl = productUrl.split('?')[0];
+    
+    fetch(`${cleanUrl}.js`)
+      .then(response => {
+        if (!response.ok) throw new Error('Product not found');
+        return response.json();
+      })
+      .then(product => {
+        quickview.querySelector('.b-quickview__title').textContent = product.title;
+        quickview.querySelector('.b-quickview__price').innerHTML = formatMoney(product.price, moneyFormat);
+        
+        const optionHeader = document.getElementById('b-quickview-option-header');
+        const optionNameLabel = document.getElementById('b-quickview-option-name');
+        variantContainer.innerHTML = '';
+        selectedVariantId = null;
+
+        const isDefault = product.variants.length === 1 && product.variants[0].title === 'Default Title';
+        
+        if (isDefault) {
+          optionHeader.style.display = 'none';
+          const mainVariant = product.variants[0];
+          selectedVariantId = mainVariant.id;
+          
+          if (mainVariant.available) {
+            addBtn.disabled = false;
+            buyBtn.disabled = false;
+            addBtn.textContent = 'Add to Bag';
+          } else {
+            addBtn.disabled = true;
+            buyBtn.disabled = true;
+            addBtn.textContent = 'Sold Out';
+          }
+        } else {
+          optionHeader.style.display = 'flex';
+          if (product.options && product.options.length > 0) {
+            optionNameLabel.textContent = `Select ${product.options[0].name}`;
+          }
+
+          product.variants.forEach(variant => {
+            const btn = document.createElement('button');
+            btn.className = 'b-quickview__variant-btn';
+            if (!variant.available) btn.classList.add('b-quickview__variant-btn--disabled');
+            btn.textContent = variant.title;
+            btn.dataset.id = variant.id;
+            btn.dataset.available = variant.available;
+            
+            btn.addEventListener('click', () => {
+              if (!variant.available) return;
+              
+              document.querySelectorAll('.b-quickview__variant-btn').forEach(b => b.classList.remove('b-quickview__variant-btn--selected'));
+              btn.classList.add('b-quickview__variant-btn--selected');
+              selectedVariantId = variant.id;
+              quickview.querySelector('.b-quickview__price').innerHTML = formatMoney(variant.price, moneyFormat);
+              
+              // Update button states
+              addBtn.disabled = false;
+              buyBtn.disabled = false;
+              addBtn.textContent = 'Add to Bag';
+            });
+
+            variantContainer.appendChild(btn);
+          });
+        }
+
+        if (!isDefault && !selectedVariantId) {
+          const firstAvailable = product.variants.find(v => v.available);
+          if (firstAvailable) {
+            const firstBtn = variantContainer.querySelector(`[data-id="${firstAvailable.id}"]`);
+            if (firstBtn) firstBtn.click();
+          } else {
+            // No variants available
+            addBtn.disabled = true;
+            buyBtn.disabled = true;
+            addBtn.textContent = 'Sold Out';
+          }
+        }
+
+        quickview.classList.add('b-quickview--open');
+        overlay.classList.add('b-quickview__overlay--open');
+      })
+      .catch(error => {
+        console.error('QuickView Error:', error);
+      });
+  }
+
+  function closeQuickView() {
+    quickview.classList.remove('b-quickview--open');
+    overlay.classList.remove('b-quickview__overlay--open');
+  }
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('.b-quickview-trigger');
+    if (trigger) {
+      e.preventDefault();
+      openQuickView(trigger.dataset.productUrl);
+    }
+  });
+
+  closeBtn.addEventListener('click', closeQuickView);
+  overlay.addEventListener('click', closeQuickView);
+
+  addBtn.addEventListener('click', () => {
+    if (!selectedVariantId) return alert('Please select a size');
+    
+    addBtn.textContent = 'Adding...';
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: [{ id: selectedVariantId, quantity: 1 }] })
+    })
+    .then(response => response.json())
+    .then(data => {
+      addBtn.textContent = 'Added!';
+      setTimeout(() => { addBtn.textContent = 'Add to Bag'; }, 2000);
+      if (window.refreshCart) window.refreshCart();
+      else window.location.reload(); 
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      addBtn.textContent = 'Add to Bag';
+    });
+  });
+
+  buyBtn.addEventListener('click', () => {
+    if (!selectedVariantId) return;
+    window.location.href = `/cart/${selectedVariantId}:1`;
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Discover More Slider",
+  "settings": [
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background Color",
+      "default": "transparent"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Override Collection Title",
+          "info": "Leave blank to use the collection's title"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Select Collection"
+        },
+        {
+          "type": "range",
+          "id": "limit",
+          "min": 2,
+          "max": 12,
+          "step": 1,
+          "label": "Product Limit",
+          "default": 8
+        },
+        {
+          "type": "checkbox",
+          "id": "show_header",
+          "label": "Show Collection Header",
+          "default": true,
+          "info": "Toggles the visibility of the title and 'Discover more' button"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_slider",
+          "label": "Enable Slider",
+          "default": true,
+          "info": "Slider only activates if there are more than 4 products"
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "Color Scheme",
+          "default": "scheme-1"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Discover More",
+      "blocks": [
+        { "type": "collection" }
+      ]
+    }
+  ]
+}
+{% endschema %}

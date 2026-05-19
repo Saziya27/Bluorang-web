@@ -1,0 +1,68 @@
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "b_footer_mkpNpH": {
+      "type": "b-footer",
+      "blocks": {
+        "link_list_Umcd3C": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Connect with us",
+            "menu": "connect-with-us"
+          }
+        },
+        "link_list_wbHeQJ": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Order Support",
+            "menu": "order-support"
+          }
+        },
+        "link_list_WNkJiN": {
+          "type": "link_list",
+          "settings": {
+            "heading": "We are BLUORNG",
+            "menu": "we-are-bluorng"
+          }
+        }
+      },
+      "block_order": [
+        "link_list_Umcd3C",
+        "link_list_wbHeQJ",
+        "link_list_WNkJiN"
+      ],
+      "name": "B-Footer",
+      "settings": {
+        "color_scheme": "",
+        "section_bg": "#f5f5f5",
+        "bag_image": "shopify://shop_images/ChatGPT_Image_May_14_2026_02_20_09_PM.png",
+        "copyright_text": "",
+        "padding_top": 20,
+        "padding_bottom": 0
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-1",
+        "newsletter_enable": true,
+        "newsletter_heading": "Subscribe to our emails",
+        "enable_follow_on_shop": true,
+        "show_social": true,
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "payment_enable": true,
+        "show_policy": true,
+        "margin_top": 0,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "b_footer_mkpNpH",
+    "footer"
+  ]
+}

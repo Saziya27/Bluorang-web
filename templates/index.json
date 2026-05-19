@@ -1,0 +1,303 @@
+{
+  "sections": {
+    "image_banner": {
+      "type": "image-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "",
+            "heading_size": "h0"
+          }
+        },
+        "button": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Shop all",
+            "button_link_1": "shopify://collections/all",
+            "button_style_secondary_1": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "button"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/bhero.jpg",
+        "image_overlay_opacity": 40,
+        "image_height": "large",
+        "image_behavior": "none",
+        "desktop_content_position": "bottom-center",
+        "desktop_content_alignment": "center",
+        "show_text_box": false,
+        "color_scheme": "scheme-3",
+        "stack_images_on_mobile": false,
+        "mobile_content_alignment": "center",
+        "show_text_below": false
+      }
+    },
+    "discover_more_KL9Brp": {
+      "type": "discoverMore",
+      "blocks": {
+        "collection_jTdRtY": {
+          "type": "collection",
+          "settings": {
+            "title": "",
+            "collection": "latest-drop-1",
+            "limit": 8,
+            "show_header": true,
+            "enable_slider": true,
+            "color_scheme": "scheme-2"
+          }
+        },
+        "collection_KFjagX": {
+          "type": "collection",
+          "settings": {
+            "title": "",
+            "collection": "bluorng-caps",
+            "limit": 8,
+            "show_header": true,
+            "enable_slider": true,
+            "color_scheme": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_jTdRtY",
+        "collection_KFjagX"
+      ],
+      "name": "Discover More",
+      "settings": {
+        "section_bg": "#f3f3f3",
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "slider_banner_YKqeyb": {
+      "type": "sliderBanner",
+      "blocks": {
+        "slide_UJM4R3": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/sb1_-_Copy.webp",
+            "heading": "Bluorng Racing Club",
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://collections/latest-drop-1",
+            "overlay_opacity": 20
+          }
+        },
+        "slide_pHBJf3": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/sb2_-_Copy.webp",
+            "heading": "Bluorng Basics",
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://collections/hoddie",
+            "overlay_opacity": 20
+          }
+        },
+        "slide_DwCk39": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/sb3_-_Copy.webp",
+            "heading": "Yacht Collection",
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://collections/latest-drop-1",
+            "overlay_opacity": 20
+          }
+        },
+        "slide_TtYcDN": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/sb4_-_Copy.webp",
+            "heading": "CAPS",
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://collections/bluorng-caps",
+            "overlay_opacity": 20
+          }
+        }
+      },
+      "block_order": [
+        "slide_UJM4R3",
+        "slide_pHBJf3",
+        "slide_DwCk39",
+        "slide_TtYcDN"
+      ],
+      "name": "Slider Banner",
+      "settings": {
+        "desktop_height": 100,
+        "mobile_height": 80,
+        "autoplay_delay": 5,
+        "color_scheme": ""
+      }
+    },
+    "discover_more_fpLGFE": {
+      "type": "discoverMore",
+      "blocks": {
+        "collection_fAPycc": {
+          "type": "collection",
+          "settings": {
+            "title": "",
+            "collection": "hoddie",
+            "limit": 8,
+            "show_header": false,
+            "enable_slider": true,
+            "color_scheme": "scheme-2"
+          }
+        },
+        "collection_eJBcHW": {
+          "type": "collection",
+          "settings": {
+            "title": "",
+            "collection": "latest-drop-1",
+            "limit": 8,
+            "show_header": false,
+            "enable_slider": true,
+            "color_scheme": "scheme-2"
+          }
+        }
+      },
+      "block_order": [
+        "collection_fAPycc",
+        "collection_eJBcHW"
+      ],
+      "name": "Discover More",
+      "settings": {
+        "section_bg": "#f5f5f5",
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "store_across_india_9pfG43": {
+      "type": "storeAcrossIndia",
+      "blocks": {
+        "store_XWa8bA": {
+          "type": "store",
+          "settings": {
+            "image": "shopify://shop_images/s1.webp",
+            "city": "Delhi",
+            "address": "M block market, M 67, Block M, Greater Kailash II, New Delhi 110048",
+            "direction_link": "https://www.google.com/maps/place/Bluorng/@28.5324734,77.242965,17z/data=!3m1!4b1!4m6!3m5!1s0x390ce1dff72b23a1:0x32f0fe01ae8080d6!8m2!3d28.5324734!4d77.242965!16s%2Fg%2F11sy_rh72y?entry=ttu&g_ep=EgoyMDI2MDUxMS4wIKXMDSoASAFQAw%3D%3D",
+            "direction_text": "Get Direction",
+            "phone": "54768457",
+            "email": ""
+          }
+        },
+        "store_n83gPq": {
+          "type": "store",
+          "settings": {
+            "image": "shopify://shop_images/s2.jpg",
+            "city": "Delhi",
+            "address": "M block market, M 67, Block M, Greater Kailash II, New Delhi 110048",
+            "direction_link": "https://www.google.com/maps/place/Bluorng/@28.5324734,77.242965,17z/data=!3m1!4b1!4m6!3m5!1s0x390ce1dff72b23a1:0x32f0fe01ae8080d6!8m2!3d28.5324734!4d77.242965!16s%2Fg%2F11sy_rh72y?entry=ttu&g_ep=EgoyMDI2MDUxMS4wIKXMDSoASAFQAw%3D%3D",
+            "direction_text": "Get Direction",
+            "phone": "57657158745",
+            "email": ""
+          }
+        },
+        "store_FUqhAF": {
+          "type": "store",
+          "settings": {
+            "image": "shopify://shop_images/s3.webp",
+            "city": "Delhi",
+            "address": "M block market, M 67, Block M, Greater Kailash II, New Delhi 110048",
+            "direction_link": "https://www.google.com/maps/place/Bluorng/@28.5324734,77.242965,17z/data=!3m1!4b1!4m6!3m5!1s0x390ce1dff72b23a1:0x32f0fe01ae8080d6!8m2!3d28.5324734!4d77.242965!16s%2Fg%2F11sy_rh72y?entry=ttu&g_ep=EgoyMDI2MDUxMS4wIKXMDSoASAFQAw%3D%3D",
+            "direction_text": "Get Direction",
+            "phone": "648757456",
+            "email": ""
+          }
+        },
+        "store_44aynJ": {
+          "type": "store",
+          "settings": {
+            "image": "shopify://shop_images/s4.jpg",
+            "city": "Delhi",
+            "address": "M block market, M 67, Block M, Greater Kailash II, New Delhi 110048",
+            "direction_link": "https://www.google.com/maps/place/Bluorng/@28.5324734,77.242965,17z/data=!3m1!4b1!4m6!3m5!1s0x390ce1dff72b23a1:0x32f0fe01ae8080d6!8m2!3d28.5324734!4d77.242965!16s%2Fg%2F11sy_rh72y?entry=ttu&g_ep=EgoyMDI2MDUxMS4wIKXMDSoASAFQAw%3D%3D",
+            "direction_text": "Get Direction",
+            "phone": "76576984786",
+            "email": ""
+          }
+        }
+      },
+      "block_order": [
+        "store_XWa8bA",
+        "store_n83gPq",
+        "store_FUqhAF",
+        "store_44aynJ"
+      ],
+      "name": "Stores Across India",
+      "settings": {
+        "bg_image": "shopify://shop_images/ChatGPT_Image_May_14_2026_01_17_11_PM.png",
+        "desktop_bg_height": 480,
+        "mobile_bg_height": 240,
+        "badge_text": "Stores across India",
+        "view_all_link": "",
+        "view_all_text": "View All",
+        "bg_color": "#f5f5f5",
+        "enable_slider": true,
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "read_more_E4hHMy": {
+      "type": "readMore",
+      "blocks": {
+        "tab_qERA7L": {
+          "type": "tab",
+          "settings": {
+            "tab_title": "Popular searches",
+            "menu": "we-are-bluorng"
+          }
+        },
+        "tab_eW9xyC": {
+          "type": "tab",
+          "settings": {
+            "tab_title": "Shop by category",
+            "menu": "shop-by-category"
+          }
+        },
+        "tab_k8EDDM": {
+          "type": "tab",
+          "settings": {
+            "tab_title": "Shop by style",
+            "menu": "shop-by-style"
+          }
+        },
+        "tab_HibLdF": {
+          "type": "tab",
+          "settings": {
+            "tab_title": "Shop by color",
+            "menu": "shop-by-color"
+          }
+        }
+      },
+      "block_order": [
+        "tab_qERA7L",
+        "tab_eW9xyC",
+        "tab_k8EDDM",
+        "tab_HibLdF"
+      ],
+      "name": "Read More SEO",
+      "settings": {
+        "title": "Feel the Luxury of Premium Streetwear with BLUORNG - Best Unisex Clothing Brand in India",
+        "content": "<p>Streetwear is now widely accepted as a popular style that comes from the underground culture, and India is no exception.</p><h4>What is Gender Neutral Streetwear Fashion?</h4><p>Streetwear is a colorful representation of pop culture with a hint of laid-back fashion.</p>",
+        "bg_color": "#f5f5f5",
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    }
+  },
+  "order": [
+    "image_banner",
+    "discover_more_KL9Brp",
+    "slider_banner_YKqeyb",
+    "discover_more_fpLGFE",
+    "store_across_india_9pfG43",
+    "read_more_E4hHMy"
+  ]
+}

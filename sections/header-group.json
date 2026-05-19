@@ -1,0 +1,122 @@
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement-bar-0": {
+          "type": "announcement",
+          "disabled": true,
+          "settings": {
+            "text": "Welcome to our store",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "announcement-bar-0"
+      ],
+      "settings": {
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "color_scheme": "scheme-1",
+        "show_line_separator": true,
+        "show_social": false,
+        "enable_country_selector": false,
+        "enable_language_selector": false
+      }
+    },
+    "header": {
+      "type": "header",
+      "disabled": true,
+      "settings": {
+        "logo_position": "middle-left",
+        "mobile_logo_position": "center",
+        "menu": "main-menu",
+        "menu_type_desktop": "dropdown",
+        "sticky_header_type": "on-scroll-up",
+        "show_line_separator": true,
+        "color_scheme": "scheme-1",
+        "menu_color_scheme": "scheme-1",
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "enable_customer_avatar": true,
+        "margin_bottom": 0,
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "b_header_WwKMbC": {
+      "type": "b-header",
+      "blocks": {
+        "color_shop_G67zeH": {
+          "type": "color_shop",
+          "settings": {
+            "heading": "Shop by color",
+            "color_label_1": "BLUES",
+            "color_code_1": "#0066ff",
+            "color_label_2": "BROWNS",
+            "color_code_2": "#8b4513",
+            "color_label_3": "GREENS",
+            "color_code_3": "#00ff00",
+            "color_label_4": "NEUTRALS",
+            "color_code_4": "#333333",
+            "color_label_5": "PURPLES",
+            "color_code_5": "#9b59b6",
+            "color_label_6": "REDS",
+            "color_code_6": "#e74c3c"
+          }
+        },
+        "pill_links_NUkeXd": {
+          "type": "pill_links",
+          "settings": {
+            "heading": "hfeufebefjqq",
+            "menu": "shop-by-category"
+          }
+        },
+        "simple_links_tQhT7B": {
+          "type": "simple_links",
+          "settings": {
+            "heading": "geyutdfjbfjgh",
+            "menu": "order-support"
+          }
+        }
+      },
+      "block_order": [
+        "color_shop_G67zeH",
+        "pill_links_NUkeXd",
+        "simple_links_tQhT7B"
+      ],
+      "name": "B-Header",
+      "settings": {
+        "sticky": true,
+        "transparent_home": true,
+        "bg_color": "#ffffff",
+        "text_color": "#000000",
+        "logo_color": "#121212",
+        "brand_btn_bg": "#ffffff",
+        "brand_btn_accent": "#0066ff",
+        "scrolled_bg_color": "#ffffff",
+        "scrolled_text_color": "#000000",
+        "transparent_text_color": "#000000",
+        "logo_width": 140,
+        "logo_max_height": 40,
+        "menu": "bluorang",
+        "nav_font_size": 13,
+        "nav_font_weight": "500",
+        "show_brand_btn": true,
+        "brand_btn_link": "",
+        "show_location": true,
+        "show_search": true,
+        "show_wishlist": true,
+        "show_cart": true
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header",
+    "b_header_WwKMbC"
+  ]
+}
